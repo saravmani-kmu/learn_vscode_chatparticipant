@@ -1,0 +1,79 @@
+{
+    "name": "copilot-repo-loader",
+    "displayName": "Copilot Repository Loader",
+    "description": "A GitHub Copilot Chat Participant to download repositories",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.96.0"
+    },
+    "categories": [
+        "AI",
+        "Chat"
+    ],
+    "activationEvents": [],
+    "enabledApiProposals": [
+        "chatParticipant",
+        "languageModelTools"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "chatParticipants": [
+            {
+                "id": "copilot-repo-loader",
+                "name": "repo-loader",
+                "description": "Download and setup GitHub repositories",
+                "isSticky": true
+            }
+        ],
+        "tools": [
+            {
+                "name": "copilot-repo-loader.downloadRepo",
+                "tags": [
+                    "repo-loader"
+                ],
+                "toolSchema": {
+                    "type": "object",
+                    "properties": {
+                        "owner": {
+                            "type": "string",
+                            "description": "The owner of the repository"
+                        },
+                        "repo": {
+                            "type": "string",
+                            "description": "The name of the repository"
+                        },
+                        "destination": {
+                            "type": "string",
+                            "description": "Optional destination path"
+                        }
+                    },
+                    "required": [
+                        "owner",
+                        "repo"
+                    ]
+                }
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run package",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./",
+        "pretest": "npm run compile && npm run lint",
+        "lint": "eslint src --ext ts",
+        "test": "node ./out/test/runTest.js"
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.96.0",
+        "@types/node": "20.x",
+        "@types/adm-zip": "^0.5.5",
+        "@typescript-eslint/eslint-plugin": "^7.0.0",
+        "@typescript-eslint/parser": "^7.0.0",
+        "eslint": "^8.56.0",
+        "typescript": "^5.3.3"
+    },
+    "dependencies": {
+        "@vscode/chat-extension-utils": "^0.2.0",
+        "adm-zip": "^0.5.10"
+    }
+}
